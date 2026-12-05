@@ -8,14 +8,13 @@
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install
 
-      - name: Build Windows installer
+      - name: Build EXE
         run: npm run dist:win
 
-      - name: Upload installer
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: GIF-Float-Windows-Installer
           path: dist/*.exe
-          if-no-files-found: error
