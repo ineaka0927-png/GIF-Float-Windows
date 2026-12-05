@@ -8,6 +8,7 @@
 - I: 로컬 PNG/GIF/JPG/WebP/BMP 파일 또는 HTTP(S) URL 설정
 - 투명 PNG/GIF 알파 채널 유지, 테두리 없는 투명 창, 항상 위 표시
 - 모두 열기/모두 닫기, 설정 저장, 창 위치/크기 저장
+- Ctrl + Shift + F8: 모든 가리개의 마우스 클릭 무시 켜기/끄기
 
 ## 실행
 Windows에 Node.js LTS 설치: https://nodejs.org/
@@ -39,3 +40,17 @@ I 버튼에서 Browser Source URL을 입력하면 iframe으로 표시합니다. 
 4. 완료된 실행 항목의 Artifacts에서 `GIF-Float-Windows-Installer`를 내려받습니다.
 
 GitHub 계정과 저장소 업로드가 필요합니다. 이 워크플로 파일 자체는 설치 파일이 아니며, GitHub Actions가 실제 Windows 빌드를 수행합니다.
+
+
+## 이번 검토에서 수정한 부분
+- 닫았다가 다시 연 가리개가 마지막 저장 위치를 사용하도록 수정
+- 이미지/URL을 바꿀 때 이전 가리개 창이 남지 않도록 수정
+- 창 생성 및 저장 데이터 검증을 보강
+- 창을 닫고 다시 여는 순간 발생할 수 있는 이전 창/새 창 이벤트 충돌 수정
+- Ctrl + Shift + F8 마우스 클릭 무시 단축키 추가
+- GitHub Actions 실행 로그에 Node/npm 버전을 표시하고 아티팩트 보관 기간을 지정
+
+## 알려진 제한
+- FugiTech 페이지가 iframe 삽입을 차단하면 표시되지 않습니다.
+- GitHub 호스티드 러너의 일시적인 배정/서버 장애는 프로젝트 코드에서 해결할 수 없습니다.
+- 실제 Windows 환경에서 실행 및 EXE 설치 테스트는 이 수정본 생성 과정에서 수행하지 않았습니다.
