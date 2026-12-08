@@ -1,1 +1,22 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIF Float</title><link rel="stylesheet" href="style.css"></head><body><main><header><div><h1>GIF Float</h1><p>최대 10개의 투명 가리개 관리</p></div><nav><button id="allOpen">모두 열기</button><button id="allClose" class="secondary">모두 닫기</button><button id="save" class="secondary">설정 저장</button></nav></header><aside>FugiTech Browser Source URL은 I 버튼에서 입력할 수 있습니다. 원본 사이트의 iframe 차단 정책에 따라 표시되지 않을 수 있습니다. 마우스 클릭 무시 전환: Ctrl + Shift + F8</aside><div class="table"><table><thead><tr><th>#</th><th>이름</th><th>이미지 / URL</th><th>O 열기</th><th>T 고정</th><th>B 작업표시줄</th><th>I 설정</th></tr></thead><tbody id="rows"></tbody></table></div><footer id="status">준비됨</footer></main><script src="renderer.js"></script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIF Float</title><link rel="stylesheet" href="style.css"></head><body><main><header><div><h1>GIF Float</h1><p>최대 10개의 투명 가리개 관리</p></div><nav><button id="allOpen">모두 열기</button><button id="allClose" class="secondary">모두 닫기</button><button id="save" class="secondary">설정 저장</button></nav></header><aside>FugiTech Browser Source URL은 I 버튼에서 입력할 수 있습니다. 원본 사이트의 iframe 차단 정책에 따라 표시되지 않을 수 있습니다. 마우스 클릭 무시 전환: Ctrl + Shift + F8</aside><div class="table"><table><thead><tr><th>#</th><th>이름</th><th>이미지 / URL</th><th>O 열기</th><th>T 고정</th><th>B 작업표시줄</th><th>I 설정</th></tr></thead><tbody id="rows"></tbody></table></div><footer id="status">준비됨</footer></main>
+<div id="sourceDialog" class="dialog-backdrop" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="sourceDialogTitle">
+    <h2 id="sourceDialogTitle">가리개 콘텐츠 설정</h2>
+    <p class="dialog-help">이미지 파일을 선택하거나 Browser Source URL을 입력하세요.</p>
+    <div class="dialog-actions" id="sourceChoices">
+      <button id="pickImage" type="button">이미지 파일 선택</button>
+      <button id="enterUrl" type="button" class="secondary">FugiTech URL 입력</button>
+      <button id="cancelSource" type="button" class="secondary">취소</button>
+    </div>
+    <div id="urlPanel" hidden>
+      <label for="sourceUrl">Browser Source URL</label>
+      <input id="sourceUrl" type="url" placeholder="https://reactive.fugi.tech/" autocomplete="url">
+      <div class="dialog-actions">
+        <button id="applyUrl" type="button">URL 적용</button>
+        <button id="backSource" type="button" class="secondary">뒤로</button>
+      </div>
+      <p class="dialog-note">사이트가 iframe 삽입을 차단하면 URL을 입력해도 표시되지 않을 수 있습니다.</p>
+    </div>
+  </section>
+</div>
+<script src="renderer.js"></script></body></html>
